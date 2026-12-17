@@ -608,3 +608,13 @@ section[id] { scroll-margin-top: 90px; }
 .hero .eyebrow {
   color: #020202;
 }
+
+.hero {
+  background:
+    linear-gradient(135deg, rgba(92, 16, 37, 0.88) 0%, rgba(128, 26, 53, 0.82) 100%),
+    url("../display/hero.avif") center/cover no-repeat;
+  color: #fff;
+  padding: 5rem 0 4.5rem;
+  position: relative;
+  overflow: hidden;
+}
