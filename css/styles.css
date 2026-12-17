@@ -623,3 +623,34 @@ section[id] { scroll-margin-top: 90px; }
   from { background-size: 110%; }
   to   { background-size: 100%; }
 }
+
+.card--image {
+  background:
+    linear-gradient(135deg, rgba(92, 16, 37, 0.88) 0%, rgba(128, 26, 53, 0.82) 100%),
+    url("../display/card-bg.jpg") center/cover no-repeat;
+  color: #fff;
+}
+.card--image h3,
+.card--image p,
+.card--image .card-icon {
+  color: #fff;
+}
+.card--image .card-icon {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Image cards */
+.card--image {
+  position: relative;
+  background:
+    linear-gradient(135deg, rgba(92, 16, 37, 0.86) 0%, rgba(128, 26, 53, 0.78) 100%),
+    var(--card-img) center/cover no-repeat;
+  color: #fff;
+  border-color: transparent;
+}
+.card--image h3 { color: #fff; }
+.card--image p { color: rgba(255, 255, 255, 0.92); }
+.card--image .card-icon {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
