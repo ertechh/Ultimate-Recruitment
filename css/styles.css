@@ -611,10 +611,15 @@ section[id] { scroll-margin-top: 90px; }
 
 .hero {
   background:
-    linear-gradient(135deg, rgba(92, 16, 37, 0.88) 0%, rgba(128, 26, 53, 0.82) 100%),
+    linear-gradient(135deg, rgba(92, 16, 37, 0.55) 0%, rgba(128, 26, 53, 0.45) 100%),
     url("../display/hero.avif") center/cover no-repeat;
   color: #fff;
   padding: 5rem 0 4.5rem;
   position: relative;
   overflow: hidden;
+  animation: heroZoom 8s ease-out forwards;
+}
+@keyframes heroZoom {
+  from { background-size: 110%; }
+  to   { background-size: 100%; }
 }
