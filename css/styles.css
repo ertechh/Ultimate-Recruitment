@@ -133,9 +133,9 @@ p { margin: 0 0 1em; }
 .nav a:hover { background: var(--burgundy-50); text-decoration: none; color: var(--burgundy-700); }
 .nav a.active { color: var(--burgundy-700); background: var(--burgundy-50); }
 
+/* Mobile nav — animated (no display:none, uses opacity/visibility) */
 @media (max-width: 860px) {
   .nav {
-    display: none;
     position: absolute;
     top: 100%;
     left: 0;
@@ -148,8 +148,16 @@ p { margin: 0 0 1em; }
     padding: .5rem 1rem 1rem;
     gap: .25rem;
     z-index: 60;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity .22s ease, transform .22s ease, visibility .22s;
   }
-  .nav.open { display: flex; }
+  .nav.open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
   .nav a { padding: .8rem .6rem; min-height: 44px; }
   .nav a.btn { justify-content: center; margin-left: 0 !important; margin-top: .5rem; }
   .brand img { height: 38px; }
@@ -218,11 +226,12 @@ p { margin: 0 0 1em; }
   line-height: 1.2;
   border: 2px solid transparent;
   cursor: pointer;
-  transition: transform .12s ease, background .15s ease, color .15s ease;
+  transition: transform .12s ease, background .15s ease, color .15s ease, box-shadow .15s ease;
   min-height: 44px;
   text-align: center;
 }
-.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(74, 13, 30, 0.18); }
+.btn:active { transform: translateY(0); box-shadow: 0 2px 6px rgba(74, 13, 30, 0.15); }
 .btn--primary { background: var(--burgundy-700); color: #fff; }
 .btn--primary:hover { background: var(--burgundy-800); }
 .btn--outline { background: transparent; color: var(--burgundy-700); border-color: var(--burgundy-700); }
@@ -251,6 +260,23 @@ p { margin: 0 0 1em; }
 .hero h1 { color: #fff; max-width: 20ch; }
 .hero p { color: rgba(255,255,255,.9); max-width: 54ch; font-size: 1.08rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+
+/* Hero entrance */
+.hero .eyebrow,
+.hero h1,
+.hero p,
+.hero-actions {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: heroIn .7s ease forwards;
+}
+.hero h1 { animation-delay: .08s; }
+.hero p { animation-delay: .16s; }
+.hero-actions { animation-delay: .24s; }
+
+@keyframes heroIn {
+  to { opacity: 1; transform: none; }
+}
 
 @media (max-width: 600px) {
   .hero { padding: 3rem 0 2.75rem; }
@@ -302,9 +328,9 @@ p { margin: 0 0 1em; }
   border-radius: var(--radius);
   padding: 1.5rem;
   box-shadow: var(--shadow);
-  transition: transform .15s ease, box-shadow .15s ease;
+  transition: transform .25s ease, box-shadow .25s ease;
 }
-.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(74, 13, 30, 0.16); }
 .card h3 { color: var(--burgundy-800); }
 .card p { color: var(--muted); margin-bottom: .75rem; }
 .card .card-link { font-weight: 600; color: var(--burgundy-700); }
@@ -416,6 +442,14 @@ details.card summary::after {
 }
 details.card[open] summary::after { content: "–"; }
 
+details.card[open] p {
+  animation: faqIn .25s ease;
+}
+@keyframes faqIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+
 /* ===== Footer ===== */
 .site-footer {
   background: var(--burgundy-900);
@@ -487,6 +521,11 @@ section[id] { scroll-margin-top: 90px; }
   color: #fff;
   padding: 1rem 1.25rem;
   box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+  animation: cookieUp .35s ease;
+}
+@keyframes cookieUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
 }
 .cookie-banner-inner {
   max-width: var(--maxw);
@@ -545,42 +584,7 @@ section[id] { scroll-margin-top: 90px; }
   }
 }
 
-.cookie-banner {
-  animation: cookieUp .35s ease;
-}
-@keyframes cookieUp {
-  from { transform: translateY(100%); }
-  to   { transform: translateY(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cookie-banner { animation: none; }
-}
-
-details.card[open] p {
-  animation: faqIn .25s ease;
-}
-@keyframes faqIn {
-  from { opacity: 0; transform: translateY(-4px); }
-  to   { opacity: 1; transform: none; }
-}
-
-@media (max-width: 860px) {
-  .nav {
-    /* replace display: none with opacity/visibility so it can animate */
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-8px);
-    transition: opacity .22s ease, transform .22s ease, visibility .22s;
-    /* keep the rest of the nav styles */
-  }
-  .nav.open {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-  }
-}
-
-/* Scroll reveal */
+/* ===== Scroll reveal ===== */
 .reveal {
   opacity: 0;
   transform: translateY(16px);
@@ -591,6 +595,16 @@ details.card[open] p {
   transform: none;
 }
 
+/* ===== Reduced motion ===== */
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
+  .cookie-banner { animation: none; }
+  .hero .eyebrow,
+  .hero h1,
+  .hero p,
+  .hero-actions { opacity: 1; transform: none; animation: none; }
+  details.card[open] p { animation: none; }
+}
+.hero .eyebrow {
+  color: #020202;
 }
