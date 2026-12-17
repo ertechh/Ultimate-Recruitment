@@ -35,7 +35,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Cookie consent banner
   const banner = document.getElementById('cookie-banner');
   const accept = document.getElementById('cookie-accept');
-  if (banner && accept) {
+  const decline = document.getElementById('cookie-decline');
+  if (banner && accept && decline) {
     const KEY = 'ur_cookie_consent';
 
     try {
@@ -46,13 +47,16 @@ document.addEventListener('DOMContentLoaded', () => {
       banner.hidden = false;
     }
 
-    accept.addEventListener('click', () => {
+    const save = (value) => {
       try {
-        localStorage.setItem(KEY, 'accepted');
+        localStorage.setItem(KEY, value);
       } catch (e) {
         // ignore
       }
       banner.hidden = true;
-    });
+    };
+
+    accept.addEventListener('click', () => save('accepted'));
+    decline.addEventListener('click', () => save('declined'));
   }
 });

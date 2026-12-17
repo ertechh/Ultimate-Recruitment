@@ -30,7 +30,11 @@
         <img src="display/logo.png" alt="Ultimate Recruitments logo">
         <!-- <span>Ultimate Recruitments</span> -->
       </a>
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
       <nav class="nav" id="nav">
         <a href="index.html" class="active">Home</a>
         <a href="services.html">Services</a>
@@ -328,10 +332,9 @@
         <div>
           <h3>Contact</h3>
           <p style="font-size:.92rem;line-height:1.9;">
-            📞 <a href="tel:+4407954949154">02088545753</a><br>
-            ✉️ <a href="mailto:Info@ultimaterecruitments.com">Info@ultimaterecruitments.com</a><br>
-            📍 8-12 Parry Place, First Floor, <br>Woolwich, SE18 6AN
-            
+            📞 <a href="tel:+440000000000">0000 000 0000</a><br>
+            ✉️ <a href="mailto:hello@ultimaterecruitments.com">hello@ultimaterecruitments.com</a><br>
+            📍 [Address placeholder]
           </p>
         </div>
       </div>
@@ -345,8 +348,9 @@
   <!-- Cookie consent banner -->
   <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie consent" hidden>
     <div class="cookie-banner-inner">
-      <p>We use essential cookies to make this site work. We do not use tracking cookies. <a href="privacy.html">Read our privacy policy</a>.</p>
+      <p>We use essential cookies to make this site work. We do not use tracking or advertising cookies. <a href="privacy.html">Read our privacy policy</a>.</p>
       <div class="cookie-banner-actions">
+        <button type="button" class="btn btn--outline cookie-btn-decline" id="cookie-decline" style="color:#fff;border-color:rgba(255,255,255,.6);">Decline</button>
         <button type="button" class="btn btn--primary" id="cookie-accept">Accept</button>
       </div>
     </div>

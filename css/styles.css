@@ -133,22 +133,7 @@ p { margin: 0 0 1em; }
 .nav a:hover { background: var(--burgundy-50); text-decoration: none; color: var(--burgundy-700); }
 .nav a.active { color: var(--burgundy-700); background: var(--burgundy-50); }
 
-.nav-toggle {
-  display: none;
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: .55rem .75rem;
-  font-size: 1.25rem;
-  line-height: 1;
-  cursor: pointer;
-  color: var(--burgundy-800);
-  min-width: 44px;
-  min-height: 44px;
-}
-
 @media (max-width: 860px) {
-  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .nav {
     display: none;
     position: absolute;
@@ -174,6 +159,51 @@ p { margin: 0 0 1em; }
 @media (max-width: 400px) {
   .brand span { display: none; }
   .brand img { height: 42px; }
+}
+
+/* ===== Modern animated hamburger ===== */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0;
+  cursor: pointer;
+  color: var(--burgundy-800);
+  width: 44px;
+  height: 44px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.nav-toggle-bar {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 2px;
+  background: var(--burgundy-800);
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  transition: transform .25s ease, opacity .2s ease;
+}
+
+.nav-toggle-bar:nth-child(1) { transform: translate(-50%, -8px); }
+.nav-toggle-bar:nth-child(2) { transform: translate(-50%, -50%); }
+.nav-toggle-bar:nth-child(3) { transform: translate(-50%, 6px); }
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+@media (max-width: 860px) {
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
 }
 
 /* ===== Buttons ===== */
@@ -491,4 +521,26 @@ section[id] { scroll-margin-top: 90px; }
   .cookie-banner-inner { flex-direction: column; align-items: flex-start; }
   .cookie-banner-actions { width: 100%; }
   .cookie-banner .btn { width: 100%; }
+}
+
+/* ===== Header breathing room on mobile ===== */
+@media (max-width: 860px) {
+  .site-header .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .header-inner {
+    padding: .9rem 0;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .site-header .container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .header-inner {
+    padding: .8rem 0;
+  }
 }
