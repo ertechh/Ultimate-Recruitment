@@ -664,3 +664,22 @@ section[id] { scroll-margin-top: 90px; }
   overflow: hidden;
   animation: heroZoom 8s ease-out forwards;
 }
+
+/* Image cards — image only, no overlay */
+.card--image {
+  position: relative;
+  background: var(--card-img) center/cover no-repeat;
+  color: #fff;
+  border-color: transparent;
+}
+.card--image h3,
+.card--image p,
+.card--image .card-icon {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+.card--image h3 { color: #fff; }
+.card--image p { color: rgba(255, 255, 255, 0.95); }
+.card--image .card-icon {
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+}
