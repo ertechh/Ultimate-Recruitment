@@ -654,3 +654,13 @@ section[id] { scroll-margin-top: 90px; }
   background: rgba(255, 255, 255, 0.15);
   color: #fff;
 }
+
+
+.hero {
+  background: url("../display/hero.avif") center/cover no-repeat;
+  color: #fff;
+  padding: 5rem 0 4.5rem;
+  position: relative;
+  overflow: hidden;
+  animation: heroZoom 8s ease-out forwards;
+}
