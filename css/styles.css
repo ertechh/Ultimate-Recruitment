@@ -799,3 +799,20 @@ h1, h2, h3 {
   .whatsapp-fab { transition: none; }
   .whatsapp-fab:hover { transform: none; }
 }
+
+.card {
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--blue-600);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease;
+}
+.card:hover::before { transform: scaleX(1); }
+
