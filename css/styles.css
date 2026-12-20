@@ -745,3 +745,57 @@ h1, h2, h3 {
   font-weight: 900;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
 }
+
+/* ===== WhatsApp support button ===== */
+.whatsapp-fab {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: #25D366;
+  color: #fff;
+  padding: .75rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: .95rem;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  min-height: 44px;
+}
+.whatsapp-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.5);
+  background: #1ebe57;
+  text-decoration: none;
+  color: #fff;
+}
+.whatsapp-fab svg { flex-shrink: 0; }
+.whatsapp-fab-label { white-space: nowrap; }
+
+/* On mobile: icon-only (label hidden) so it doesn't cover content */
+@media (max-width: 600px) {
+  .whatsapp-fab {
+    padding: .75rem;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    justify-content: center;
+  }
+  .whatsapp-fab-label { display: none; }
+}
+
+/* Keep clear of the cookie banner if it's showing */
+@media (max-width: 600px) {
+  .cookie-banner:not([hidden]) ~ .whatsapp-fab,
+  .whatsapp-fab { bottom: 1.25rem; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-fab { transition: none; }
+  .whatsapp-fab:hover { transform: none; }
+}
