@@ -705,3 +705,43 @@ h1, h2, h3 {
   margin: 0 auto;
   padding: 5rem 1.25rem 4.5rem;
 }
+
+/* Dark overlay on every hero slide — keeps image visible, lifts text */
+.hero-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 42, 74, 0.25) 0%,
+    rgba(11, 42, 74, 0.55) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-slide-content { position: relative; z-index: 2; }
+
+/* Much stronger text shadows */
+.hero-slide h1 {
+  color: #fff;
+  font-weight: 900;
+  text-shadow:
+    0 0 4px rgba(0, 0, 0, 0.9),
+    0 2px 8px rgba(0, 0, 0, 0.9),
+    0 4px 24px rgba(0, 0, 0, 0.8);
+}
+
+.hero-slide p {
+  color: #fff;
+  font-weight: 600;
+  text-shadow:
+    0 0 4px rgba(0, 0, 0, 0.9),
+    0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.hero-slide .eyebrow {
+  color: #fff;
+  font-weight: 900;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
