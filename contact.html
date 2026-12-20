@@ -51,7 +51,7 @@
     <div class="container">
       <span class="eyebrow">Contact</span>
       <h1>Let's talk about your staffing needs.</h1>
-      <p>Register a vacancy or ask a question — our team will respond promptly. There is no obligation and no pressure to proceed.</p>
+      <p>Whether you are a care provider looking for staff, or a family looking for support, our team will respond promptly. There is no obligation and no pressure to proceed.</p>
     </div>
   </section>
 
@@ -70,7 +70,7 @@
       <div class="text-center" style="margin-bottom:2rem;">
         <span class="eyebrow">Enquiry form</span>
         <h2>Register a vacancy or make an enquiry</h2>
-        <p class="lead mx-auto">Complete the form below and we will be in touch. Fields marked * are required.</p>
+        <p class="lead mx-auto">Whether you are a care provider looking for staff, or a family looking for support, complete the form below and we will be in touch. Fields marked * are required.</p>
       </div>
 
       <form class="form" action="https://api.web3forms.com/submit" method="POST">
@@ -85,7 +85,7 @@
             <input id="ct-name" name="name" type="text" required autocomplete="name">
           </div>
           <div>
-            <label for="ct-org">Organisation</label>
+            <label for="ct-org">Organisation (if applicable)</label>
             <input id="ct-org" name="organisation" type="text" autocomplete="organization">
           </div>
         </div>
@@ -103,28 +103,39 @@
 
         <div class="form-row">
           <div>
-            <label for="ct-type">Provider type *</label>
-            <select id="ct-type" name="provider_type" required>
+            <label for="ct-type">I am enquiring as *</label>
+            <select id="ct-type" name="enquiry_type" required>
               <option value="">Please select</option>
-              <option>Care home</option>
-              <option>Home care agency</option>
-              <option>Supported living</option>
-              <option>Children's services</option>
+              <option>Care provider — care home</option>
+              <option>Care provider — home care agency</option>
+              <option>Care provider — supported living</option>
+              <option>Care provider — children's services</option>
+              <option>Care provider — other</option>
+              <option>Family / individual looking for care</option>
+              <option>Candidate looking for work</option>
               <option>Other</option>
             </select>
           </div>
           <div>
-            <label for="ct-role">Role required</label>
+            <label for="ct-role">Role or support required</label>
             <select id="ct-role" name="role_required">
               <option value="">Please select</option>
-              <option>Domiciliary Carer</option>
-              <option>Personal Care Assistant</option>
-              <option>Medication-trained staff</option>
-              <option>Live-in Carer</option>
-              <option>Night &amp; Overnight Carer</option>
-              <option>Respite &amp; Short-term cover</option>
-              <option>Palliative Care Carer</option>
-              <option>Learning Disability &amp; Mental Health staff</option>
+              <optgroup label="Care roles">
+                <option>Domiciliary Carer</option>
+                <option>Personal Care Assistant</option>
+                <option>Medication-trained staff</option>
+                <option>Live-in Carer</option>
+                <option>Night &amp; Overnight Carer</option>
+                <option>Respite &amp; Short-term cover</option>
+                <option>Palliative Care Carer</option>
+                <option>Learning Disability &amp; Mental Health staff</option>
+              </optgroup>
+              <optgroup label="Other sectors">
+                <option>Cleaning staff</option>
+                <option>Administration staff</option>
+                <option>Companionship</option>
+                <option>Construction staff</option>
+              </optgroup>
               <option>Multiple roles / Other</option>
             </select>
           </div>
@@ -132,7 +143,7 @@
 
         <div>
           <label for="ct-message">How can we help? *</label>
-          <textarea id="ct-message" name="message" required placeholder="Tell us about the role, setting, shift requirements and timescale."></textarea>
+          <textarea id="ct-message" name="message" required placeholder="Tell us about the role, setting, shift requirements, timescale — or, if you are a family, the support you are looking for."></textarea>
         </div>
 
         <div>
@@ -217,16 +228,24 @@
       <div class="footer-grid">
         <div>
           <h3>Ultimate Recruitments</h3>
-          <p style="font-size:.92rem;">Care staff recruitment for care homes, home care agencies, supported living and children's services.</p>
+          <p style="font-size:.92rem;">Care staff recruitment for care homes, home care agencies, supported living and children's services — plus cleaning, administration, companionship and construction roles.</p>
         </div>
         <div>
-          <h3>Specialisms</h3>
+          <h3>Care specialisms</h3>
           <p style="font-size:.92rem;line-height:2;">
             <a href="services.html#domiciliary">Domiciliary carers</a><br>
             <a href="services.html#personal">Personal care assistants</a><br>
             <a href="services.html#live-in">Live-in carers</a><br>
-            <a href="services.html#dementia">Dementia-trained carers</a><br>
             <a href="services.html">All specialisms →</a>
+          </p>
+        </div>
+        <div>
+          <h3>Other sectors</h3>
+          <p style="font-size:.92rem;line-height:2;">
+            <a href="services.html#cleaning">Cleaning staff</a><br>
+            <a href="services.html#admin">Administration staff</a><br>
+            <a href="services.html#companionship">Companionship</a><br>
+            <a href="services.html#construction">Construction staff</a>
           </p>
         </div>
         <div>
@@ -247,7 +266,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span id=""></span> Ultimate Recruitments. All rights reserved.</span>
+        <span>© <span id="year"></span> Ultimate Recruitments. All rights reserved.</span>
         <span><a href="privacy.html">Privacy Policy</a> · <a href="#">Cookies</a></span>
       </div>
     </div>
@@ -264,7 +283,7 @@
     </div>
   </div>
 
-    <!-- WhatsApp support button -->
+  <!-- WhatsApp support button -->
   <a href="https://wa.me/447954949154?text=Hello%20Ultimate%20Recruitments%2C%20I%20have%20an%20enquiry."
      class="whatsapp-fab"
      target="_blank"
@@ -275,7 +294,7 @@
     </svg>
     <span class="whatsapp-fab-label">Chat on WhatsApp</span>
   </a>
-  
+
   <script src="js/main.js"></script>
 </body>
 </html>
