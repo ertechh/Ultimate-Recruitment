@@ -816,3 +816,58 @@ h1, h2, h3 {
 }
 .card:hover::before { transform: scaleX(1); }
 
+.card--image {
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.18) 55%, rgba(0, 0, 0, 0) 100%),
+    var(--card-img) center/cover no-repeat;
+}
+
+.card--image-gradient {
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.18) 55%, rgba(0, 0, 0, 0) 100%),
+    var(--card-img) center/cover no-repeat;
+}
+
+/* Image cards — stronger text contrast */
+.card--image {
+  position: relative;
+  background:
+    linear-gradient(to top,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.35) 45%,
+      rgba(0, 0, 0, 0.08) 80%,
+      rgba(0, 0, 0, 0) 100%),
+    var(--card-img) center/cover no-repeat;
+  color: #fff;
+  border-color: transparent;
+}
+
+/* Stronger text shadow */
+.card--image h3,
+.card--image p {
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.95),
+    0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+/* Icons — dark tile with white icon, larger shadow */
+.card--image .card-icon {
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+/* Sector tag — white pill, dark text, readable over image */
+.card--image .card-tag {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--burgundy-700);
+  border-color: transparent;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Link — white with shadow */
+.card--image .card-link {
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 2px 10px rgba(0, 0, 0, 0.85);
+}
